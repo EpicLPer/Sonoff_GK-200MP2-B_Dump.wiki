@@ -51,27 +51,6 @@ Byte Value Purpose(?)
 <snipped>
 ```
 
-Command acknowledgment (40 bytes)
-
-```
-Byte Value Purpose(?)
-00   F1    Constant - present in all commands / acks / responses / acts
-01   D1    Message acknowledgment
-02   00    Constant(?)
-03   06    Command(?)
-04         ??
-05         ??
-06         Number of acks (MSB)
-07         Number of acts (LSB)
-08         Ack #1 MSB
-09         Ack #1 LSB
-0a         Ack #2 MSB (optional)
-0b         Ack #2 LSB (optional)
-0c         Ack #3 MSB (optional)
-0d         Ack #3 LSB (optional)
-0e         etc...
-```
-
 Response sent (40 bytes)
 
 ```
@@ -92,14 +71,14 @@ Byte Value Purpose(?)
 <snipped>
 ```
 
-Response acknowledgment (40 bytes)
+Command (or response) acknowledgment (40 bytes)
 
 ```
 Byte Value Purpose(?)
 00   F1    Constant - present in all commands / acks / responses / acts
 01   D1    Message acknowledgment
 02   00    Constant(?)
-03   06    Response(?)
+03   06    Command(?)
 04         ??
 05         ??
 06         Number of acks (MSB)

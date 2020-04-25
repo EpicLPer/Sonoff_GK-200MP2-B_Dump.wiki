@@ -35,19 +35,19 @@ Command sent (40 bytes)
 
 ```
 Byte Value Purpose(?)
-00   F1    Constant - present in all commands / acks / responses / acts
-01   D0    Message sent
-02   00    Constant(?)
-03   24    Command(?)
-04         ??
-05         ??
-06         Message counter (MSB)
-07         Message counter (LSB)
-08   88    Constant(?)
-09   88    Constant(?)
-0a   76    Constant(?)
-0b   76    Constant(?)
-0c         ??
+ 1   F1    Constant - present in all commands / acks / responses / acts
+ 2   D0    Message sent
+ 3   00    Constant(?)
+ 4   24    Command(?)
+ 5         ??
+ 6         ??
+ 7         Message counter (MSB)
+ 8         Message counter (LSB)
+ 9   88    Constant(?)
+10   88    Constant(?)
+11   76    Constant(?)
+12   76    Constant(?)
+13         ??
 <snipped>
 ```
 
@@ -55,19 +55,19 @@ Response sent (40 bytes)
 
 ```
 Byte Value Purpose(?)
-00   F1    Constant - present in all commands / acks / responses / acts
-01   D0    Message sent
-02   00    Constant(?)
-03   20    Response(?)
-04         ??
-05         ??
-06         Message counter (MSB)
-07         Message counter (LSB)
-08         ??
-09         ??
-0a         ??
-0b         ??
-0c         ??
+ 1   F1    Constant - present in all commands / acks / responses / acts
+ 2   D0    Message sent
+ 3   00    Constant(?)
+ 4   20    Response(?)
+ 5         ??
+ 6         ??
+ 7         Message counter (MSB)
+ 8         Message counter (LSB)
+ 9         ??
+10         ??
+11         ??
+12         ??
+13         ??
 <snipped>
 ```
 
@@ -75,25 +75,99 @@ Command (or response) acknowledgment (40 bytes)
 
 ```
 Byte Value Purpose(?)
-00   F1    Constant - present in all commands / acks / responses / acts
-01   D1    Message acknowledgment
-02   00    Constant(?)
-03   06    Command(?)
-04         ??
-05         ??
-06         Number of acks (MSB)
-07         Number of acts (LSB)
-08         Ack #1 MSB
-09         Ack #1 LSB
-0a         Ack #2 MSB (optional)
-0b         Ack #2 LSB (optional)
-0c         Ack #3 MSB (optional)
-0d         Ack #3 LSB (optional)
-0e         etc...
+ 1   F1    Constant - present in all commands / acks / responses / acts
+ 2   D1    Message acknowledgment
+ 3   00    Constant(?)
+ 4   06    Command(?)
+ 5         ??
+ 6         ??
+ 7         Number of acks (MSB)
+ 8         Number of acts (LSB)
+ 9         Ack #1 MSB
+10         Ack #1 LSB
+11         Ack #2 MSB (optional)
+12         Ack #2 LSB (optional)
+13         Ack #3 MSB (optional)
+14         Ack #3 LSB (optional)
+15         etc...
 ```
 
 Possible commands:
 ==================
+
+### Tilt up
+```
+Byte Value 
+33   02
+34   08 
+```
+
+### Tilt down
+```
+Byte Value 
+33   01
+34   08 
+```
+
+### Pan left
+```
+Byte Value 
+33   06
+34   08 
+```
+
+### Pan right
+```
+Byte Value 
+33   03
+34   08 
+```
+
+### Sound playback on
+```
+Byte Value 
+17   04
+```
+
+### Sound playback off
+```
+Byte Value 
+17   05
+```
+
+### Video definition toggle SD/HD
+(How is the app and camera kept in sync? Check the response data?)
+```
+Byte Value 
+17   03
+```
+
+### Picture rotation toggle right side up / upside down
+(How is the app and camera kept in sync? Check the response data?)
+```
+Byte Value 
+17   70
+18   03
+```
+
+### Motion detect
+```
+Byte Value 
+33   00 - Sounds alert off
+33   01 - Sounds alert on
+
+37   19 - Low
+37   32 - Medium
+37   48 - High
+```
+
+### Speaker volume
+```
+Byte Value 
+37   28 - Low
+37   48 - Medium
+37   55 - High
+```
 
 ### Current status (?)
 (Sent immediately after channel setup and before video feed begins)
@@ -132,7 +206,7 @@ Start video(?) response
 0030  00 00 00 00 00 00 00 00                          ........
 ```
 
-Keepalives?
+Keepalives? Sent back and forth while on the settings screen
 ===========
 ```
 0000  F1 E1 00 00 00 

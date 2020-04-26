@@ -41,8 +41,8 @@ Command sent (37 or 40 bytes?)
 | 4 | xx | 20 or 24, varies by command | 
 | 5 | D1 | Constant | 
 | 6 | 00 | Constant | 
-| 7 | xx | Message counter (MSB) | 
-| 8 | xx | Message counter (LSB) | 
+| 7 | xx | Message index (MSB) | 
+| 8 | xx | Message index (LSB) | 
 | 9 | 88 | Constant | 
 | 10 | 88 | Constant | 
 | 11 | 76 | Constant | 
@@ -69,38 +69,42 @@ Response sent (length?)
 |---|---|---|
 | 1 | F1 | Constant - present in all commands / acks / responses / acts | 
 | 2 | D0 | Message sent | 
-| 3 | 00 | Constant(?) | 
-| 4 | 20 | Response(?) | 
-| 5 |  | ?? | 
-| 6 |  | ?? | 
-| 7 |  | Message counter (MSB) | 
-| 8 |  | Message counter (LSB) | 
-| 9 |  | ?? | 
-| 10 |  | ?? | 
-| 11 |  | ?? | 
-| 12 |  | ?? | 
-| 13 |  | ?? | 
-| ... |  |  |
+| 3 | 00 | Constant | 
+| 4 | xx | Varies... | 
+| 5 | D1 | Constant | 
+| 6 | xx | Varies (00 or 02) | 
+| 7 | xx | Count of incoming message copies received (MSB) ? | 
+| 8 | xx | Count of incoming message copies received (LSB) ? | 
+| 9 | xx | This response is related to message with index (MSB) | 
+| 10 | xx | This response is related to message with index (LSB) | 
+| 11 | xx | ?? | 
+| ... | xx | ?? |
 
-Command (or response) acknowledgment (variable length)
+Command (or response) acknowledgment (variable length, min 18 bytes)
 
 | Byte | Value | Purpose(?) |
 |---|---|---|
-| 1 | F1 | Constant - present in all commands / acks / responses / acts |
-| 2 | D1 | Message acknowledgment |
-| 3 | 00 | Constant(?) |
-| 4 | 06 | Command(?) |
-| 5 | xx | ?? |
-| 6 | xx | ?? |
-| 7 | xx | Number of acks (MSB) |
-| 8 | xx | Number of acts (LSB) |
+| 1 | F1 | Constant - present in all commands / acks / responses |
+| 2 | D1 | Message acknowledgment? |
+| 3 | 00 | Constant? |
+| 4 | 06 | Varies... |
+| 5 | D1 | Constant? |
+| 6 | 00 | Constant? |
+| 7 | xx | Number of acks in this message (MSB) |
+| 8 | xx | Number of acts in this message (LSB) |
 | 9 | xx | Ack #1 MSB |
 | 10 | xx | Ack #1 LSB |
-| 11 | xx | Ack #2 MSB (optional) |
-| 12 | xx | Ack #2 LSB (optional) |
-| 13 | xx | Ack #3 MSB (optional) |
-| 14 | xx | Ack #3 LSB (optional) |
-| 15 | xx | etc... |
+| 11 | xx | Ack #2 MSB (or 00) |
+| 12 | xx | Ack #2 LSB (or 00) |
+| 13 | xx | Ack #3 MSB (or 00) |
+| 14 | xx | Ack #3 LSB (or 00) |
+| 15 | xx | Ack #2 MSB (or 00) |
+| 16 | xx | Ack #2 LSB (or 00) |
+| 17 | xx | Ack #3 MSB (or 00) |
+| 18 | xx | Ack #3 LSB (or 00) |
+| 19 | xx | Ack #4 MSB (optional) |
+| 20 | xx | Ack #4 LSB (optional) |
+| .. | .. | Packet size varies up to 42(?) bytes (11 acks) |
 
 Command template:
 =================

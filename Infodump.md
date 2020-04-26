@@ -92,55 +92,59 @@ Byte Value Purpose(?)
 15         etc...
 ```
 
+Command template:
+=================
+
+xx shows variable contents, fixed values as stated
+```
+Byte  01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 ...
+Value F1 D0 00 xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
+```
+
 Possible commands:
 ==================
 
-| Family | Variant | Byte 01 | 02 | 03  | 04  | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Any | Any | F1 | D0 | 00  | xx | D1  | 00 | xx | xx | 88 | 88 | 76 | 76 | xx | 00 | 00 | 00 | xx |
+| Pan/Tilt | Byte 04 | 17 | 18 | 33  | 34  |
+|---|---|---|---|---|---|
+| Tilt up | 24 | 01 | 10 | 02 | 08 |
+| Tilt down | 24 | 01 | 10 | 01 | 08 |
+| Pan left | 24 | 01 | 10 | 06 | 08 |
+| Pan right | 24 | 01 | 10 | 03 | 08 |
 
-
-| Family | Variant | Byte 04 | 17 | 18 | 33  | 34  |
-|---|---|---|---|---|---|---|
-| Pan/tilt | Tilt up | 24 | 01 | 10 | 02 | 08 |
-| Pan/tilt | Tilt down | 24 | 01 | 10 | 01 | 08 |
-| Pan/tilt | Pan left | 24 | 01 | 10 | 06 | 08 |
-| Pan/tilt | Pan right | 24 | 01 | 10 | 03 | 08 |
-
-| Family | Variant | Byte 04 | 17 | 18 |
-|---|---|---|---|---|
-| Video definition | Toggle SD/HD | 20 | 03 | 00 |
+| Video definition | Byte 04 | 17 | 18 |
+|---|---|---|---|
+| Toggle SD/HD | 20 | 03 | 00 |
 
 (How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
 
-| Family | Variant | Byte 04 | Byte 17 | Byte 18 |
+| Sound playback | Byte 04 | Byte 17 | Byte 18 |
+|---|---|---|---|
+| On | 20 | 04 | 00 |
+| Off | 20 | 05 | 00 |
+
+| Speaker Volume | Byte 04 | 17 | 18  | 37  |
 |---|---|---|---|---|
-| Sound playback | On | 20 | 04 | 00 |
-| Sound playback | Off | 20 | 05 | 00 |
+| Low | 24 | 1A | 81 | 28 |
+| Medium | 24 | 1A | 81 | 4B |
+| High | 24 | 1A | 81 | 55 |
 
-| Family | Variant | Byte 04 | 17 | 18  | 37  |
+| Motion detect | Byte 04 | 17 | 18 | 33  | 34  |
 |---|---|---|---|---|---|
-| Speaker volume | Low | 24 | 1A | 81 | 28 |
-| Speaker volume | Medium | 24 | 1A | 81 | 4B |
-| Speaker volume | High | 24 | 1A | 81 | 55 |
-
-| Family | Variant | Byte 04 | 17 | 18 | 33  | 34  |
-|---|---|---|---|---|---|---|
-| Motion detect | Low | 24 | 24 | 03 | xx | 19 |
-| Motion detect | Medium | 24 | 24 | 03 | xx | 32 |
-| Motion detect | High | 24 | 24 | 03 | xx | 4B |
-| Motion detect | Sound on | 24 | 24 | 03 | 00 | xx |
-| Motion detect | Sound off | 24 | 24 | 03 | 01 | xx |
+| Low | 24 | 24 | 03 | xx | 19 |
+| Medium | 24 | 24 | 03 | xx | 32 |
+| High | 24 | 24 | 03 | xx | 4B |
+| Sound on | 24 | 24 | 03 | 00 | xx |
+| Sound off | 24 | 24 | 03 | 01 | xx |
 
 | Family | Variant | Byte 04 | 17 | 18 | 37  |
 |---|---|---|---|---|---|
 | Microphone sensitivity toggle | Indoor (50Hz) | 24 | 60 | 03 | 01 |
 | Microphone sensitivity toggle | Outdoor (60Hz) | 24 | 60 | 03 | 00 |
 
-| Family | Variant | Byte 04 | 17 | 18 | 37  |
-|---|---|---|---|---|---|
-| Picture rotation | Normal | 24 | 70 | 03 | 00 |
-| Picture rotation | Rotated | 24 | 70 | 03 | 03 |
+| Picture rotation | Byte 04 | 17 | 18 | 37  |
+|---|---|---|---|---|
+| Normal | 24 | 70 | 03 | 00 |
+| Rotated | 24 | 70 | 03 | 03 |
 
 ### Current status (?)
 (Sent immediately after channel setup and before video feed begins)

@@ -63,7 +63,7 @@ Command sent (37 or 40 bytes?)
 | 39 | ?? | Optional on some commands, 00 if present | 
 | 40 | ?? | Optional on some commands, 00 if present |
 
-Response sent (length?)
+Response sent (variable length)
 
 | Byte | Value | Purpose(?) |
 |---|---|---|
@@ -78,7 +78,7 @@ Response sent (length?)
 | 9 | xx | This response is related to message with index (MSB) | 
 | 10 | xx | This response is related to message with index (LSB) | 
 | 11 | xx | ?? | 
-| ... | xx | ?? |
+| .. | .. | .. |
 
 Command (or response) acknowledgment (variable length, min 18 bytes)
 

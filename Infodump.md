@@ -95,33 +95,18 @@ Byte Value Purpose(?)
 Possible commands:
 ==================
 
-### Tilt up
-```
-Byte Value 
-33   02
-34   08 
-```
+| Family | Variant | Byte 17 | Byte 18 | Byte 33  | Byte 34  |
+|---|---|---|---|---|
+| Pan/tilt | Tilt up | 01 | 10 | 02 | 08 |
+| Pan/tilt | Tilt down | 01 | 10 | 01 | 08 |
+| Pan/tilt | Pan left | 01 | 10 | 06 | 08 |
+| Pan/tilt | Pan right | 01 | 10 | 03 | 08 |
 
-### Tilt down
-```
-Byte Value 
-33   01
-34   08 
-```
-
-### Pan left
-```
-Byte Value 
-33   06
-34   08 
-```
-
-### Pan right
-```
-Byte Value 
-33   03
-34   08 
-```
+| Family | Variant | Byte 17 | Byte 18  | Byte 37  |
+|---|---|---|---|---|
+| Speaker volume | Low | 1A | 81 | 28 |
+| Speaker volume | Medium | 1A | 81 | 4B |
+| Speaker volume | High | 1A | 81 | 55 |
 
 ### Sound playback on
 ```

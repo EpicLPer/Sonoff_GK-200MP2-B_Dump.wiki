@@ -31,66 +31,76 @@ Seems to follow this pattern, but some messages are repeated (and acknowledged a
 Payload structures:
 ==================
 
-Command sent (40 bytes)
+Command sent (37 or 40 bytes?)
 
-```
-Byte Value Purpose(?)
- 1   F1    Constant - present in all commands / acks / responses / acts
- 2   D0    Message sent
- 3   00    Constant(?)
- 4   24    Command(?)
- 5         ??
- 6         ??
- 7         Message counter (MSB)
- 8         Message counter (LSB)
- 9   88    Constant(?)
-10   88    Constant(?)
-11   76    Constant(?)
-12   76    Constant(?)
-13         ??
-<snipped>
-```
+| Byte | Value | Purpose(?) |
+|---|---|---|
+| 1 | F1 | Constant - present in all commands / acks / responses | 
+| 2 | D0 | Message sent | 
+| 3 | 00 | Constant | 
+| 4 | xx | 20 or 24, varies by command | 
+| 5 | D1 | Constant | 
+| 6 | 00 | Constant | 
+| 7 | xx | Message counter (MSB) | 
+| 8 | xx | Message counter (LSB) | 
+| 9 | 88 | Constant | 
+| 10 | 88 | Constant | 
+| 11 | 76 | Constant | 
+| 12 | 76 | Constant | 
+| 13 | xx | 04 or 08, varies by command | 
+| 14 | 00 | Constant | 
+| 15 | 00 | Constant | 
+| 16 | 00 | Constant | 
+| 17 | xx | Varies by command | 
+| 18 | xx | Varies by command | 
+| 19-32 | 00 | Constant | 
+| 33 | xx | Varies by command |
+| 34 | xx  | Varies by command | 
+| 35 | 00 | Constant | 
+| 36 | 00 | Constant | 
+| 37 | xx | Varies by command | 
+| 38 | ?? | Optional on some commands, 00 if present | 
+| 39 | ?? | Optional on some commands, 00 if present | 
+| 40 | ?? | Optional on some commands, 00 if present |
 
-Response sent (40 bytes)
+Response sent (length?)
 
-```
-Byte Value Purpose(?)
- 1   F1    Constant - present in all commands / acks / responses / acts
- 2   D0    Message sent
- 3   00    Constant(?)
- 4   20    Response(?)
- 5         ??
- 6         ??
- 7         Message counter (MSB)
- 8         Message counter (LSB)
- 9         ??
-10         ??
-11         ??
-12         ??
-13         ??
-<snipped>
-```
+| Byte | Value | Purpose(?) |
+|---|---|---|
+| 1 | F1 | Constant - present in all commands / acks / responses / acts | 
+| 2 | D0 | Message sent | 
+| 3 | 00 | Constant(?) | 
+| 4 | 20 | Response(?) | 
+| 5 |  | ?? | 
+| 6 |  | ?? | 
+| 7 |  | Message counter (MSB) | 
+| 8 |  | Message counter (LSB) | 
+| 9 |  | ?? | 
+| 10 |  | ?? | 
+| 11 |  | ?? | 
+| 12 |  | ?? | 
+| 13 |  | ?? | 
+| ... |  |  |
 
-Command (or response) acknowledgment (40 bytes)
+Command (or response) acknowledgment (variable length)
 
-```
-Byte Value Purpose(?)
- 1   F1    Constant - present in all commands / acks / responses / acts
- 2   D1    Message acknowledgment
- 3   00    Constant(?)
- 4   06    Command(?)
- 5         ??
- 6         ??
- 7         Number of acks (MSB)
- 8         Number of acts (LSB)
- 9         Ack #1 MSB
-10         Ack #1 LSB
-11         Ack #2 MSB (optional)
-12         Ack #2 LSB (optional)
-13         Ack #3 MSB (optional)
-14         Ack #3 LSB (optional)
-15         etc...
-```
+| Byte | Value | Purpose(?) |
+|---|---|---|
+| 1 | F1 | Constant - present in all commands / acks / responses / acts |
+| 2 | D1 | Message acknowledgment |
+| 3 | 00 | Constant(?) |
+| 4 | 06 | Command(?) |
+| 5 | xx | ?? |
+| 6 | xx | ?? |
+| 7 | xx | Number of acks (MSB) |
+| 8 | xx | Number of acts (LSB) |
+| 9 | xx | Ack #1 MSB |
+| 10 | xx | Ack #1 LSB |
+| 11 | xx | Ack #2 MSB (optional) |
+| 12 | xx | Ack #2 LSB (optional) |
+| 13 | xx | Ack #3 MSB (optional) |
+| 14 | xx | Ack #3 LSB (optional) |
+| 15 | xx | etc... |
 
 Command template:
 =================

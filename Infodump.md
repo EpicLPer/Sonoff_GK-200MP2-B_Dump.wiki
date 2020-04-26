@@ -139,7 +139,7 @@ Possible commands:
 | Microphone sensitivity | Byte 04 | 13 | 17 | 18 | 37  |
 |---|---|---|---|---|---|
 | Indoor (50Hz) | 24 | 08 | 60 | 03 | 01 |
-| Outdoor (60Hz) | 24 | 08  60 | 03 | 00 |
+| Outdoor (60Hz) | 24 | 08 | 60 | 03 | 00 |
 
 | Picture rotation | Byte 04 | 13 | 17 | 18 | 37  |
 |---|---|---|---|---|---|

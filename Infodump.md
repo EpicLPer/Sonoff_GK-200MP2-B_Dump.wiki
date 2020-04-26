@@ -102,6 +102,17 @@ Possible commands:
 | Pan/tilt | Pan left | 01 | 10 | 06 | 08 |
 | Pan/tilt | Pan right | 01 | 10 | 03 | 08 |
 
+| Family | Variant | Byte 17 |
+|---|---|---|
+| Video definition | Toggle SD/HD | 03 |
+
+(How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
+
+| Family | Variant | Byte 17 |
+|---|---|---|
+| Sound playback | On | 04 |
+| Sound playback | Off | 05 |
+
 | Family | Variant | Byte 17 | Byte 18  | Byte 37  |
 |---|---|---|---|---|
 | Speaker volume | Low | 1A | 81 | 28 |
@@ -121,43 +132,16 @@ Possible commands:
 | Microphone sensitivity toggle | Indoor (50Hz) | 60 | 03 | 01 |
 | Microphone sensitivity toggle | Outdoor (60Hz) | 60 | 03 | 00 |
 
-### Sound playback on
-```
-Byte Value 
-17   04
-```
-
-### Sound playback off
-```
-Byte Value 
-17   05
-```
+| Family | Variant | Byte 17 | Byte 18 | Byte 37  |
+|---|---|---|---|---|
+| Picture rotation | Normal | 70 | 03 | 00 |
+| Picture rotation | Rotated | 70 | 03 | 03 |
 
 ### Video definition toggle SD/HD
 (How is the app and camera kept in sync? Check the response data?)
 ```
 Byte Value 
 17   03
-```
-
-
-### Picture rotation toggle right side up / upside down
-(How is the app and camera kept in sync? Check the response data?)
-```
-Byte Value 
-17   70
-18   03
-```
-
-### Motion detect
-```
-Byte Value 
-33   00 - Sounds alert off
-33   01 - Sounds alert on
-
-37   19 - Low
-37   32 - Medium
-37   48 - High
 ```
 
 ### Current status (?)

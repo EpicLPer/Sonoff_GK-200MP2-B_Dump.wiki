@@ -105,7 +105,7 @@ Possible commands:
 ==================
 
 | Pan/Tilt | Byte 04 | 13 | 17 | 18 | 33  | 34  |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | Tilt up | 24 | 08 | 01 | 10 | 02 | 08 |
 | Tilt down | 24 | 08 | 01 | 10 | 01 | 08 |
 | Pan left | 24 | 08 | 01 | 10 | 06 | 08 |
@@ -136,7 +136,7 @@ Possible commands:
 | Sound on | 08 | 24 | 24 | 03 | 00 | xx |
 | Sound off | 08 | 24 | 24 | 03 | 01 | xx |
 
-| Family | Microphone sensitivity | Byte 04 | 13 | 17 | 18 | 37  |
+| Microphone sensitivity | Byte 04 | 13 | 17 | 18 | 37  |
 |---|---|---|---|---|---|
 | Indoor (50Hz) | 24 | 08 | 60 | 03 | 01 |
 | Outdoor (60Hz) | 24 | 08  60 | 03 | 00 |

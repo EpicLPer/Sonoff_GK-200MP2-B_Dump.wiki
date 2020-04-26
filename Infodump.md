@@ -104,47 +104,47 @@ Value F1 D0 00 xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
 Possible commands:
 ==================
 
-| Pan/Tilt | Byte 04 | 17 | 18 | 33  | 34  |
-|---|---|---|---|---|---|
-| Tilt up | 24 | 01 | 10 | 02 | 08 |
-| Tilt down | 24 | 01 | 10 | 01 | 08 |
-| Pan left | 24 | 01 | 10 | 06 | 08 |
-| Pan right | 24 | 01 | 10 | 03 | 08 |
+| Pan/Tilt | Byte 04 | 13 | 17 | 18 | 33  | 34  |
+|---|---|---|---|---|---|---|---|
+| Tilt up | 24 | 08 | 01 | 10 | 02 | 08 |
+| Tilt down | 24 | 08 | 01 | 10 | 01 | 08 |
+| Pan left | 24 | 08 | 01 | 10 | 06 | 08 |
+| Pan right | 24 | 08 | 01 | 10 | 03 | 08 |
 
-| Video definition | Byte 04 | 17 | 18 |
-|---|---|---|---|
-| Toggle SD/HD | 20 | 03 | 00 |
+| Video definition | Byte 04 | 13 | 17 | 18 |
+|---|---|---|---|---|
+| Toggle SD/HD | 20 | 04 | 03 | 00 |
 
 (How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
 
-| Sound playback | Byte 04 | Byte 17 | Byte 18 |
-|---|---|---|---|
-| On | 20 | 04 | 00 |
-| Off | 20 | 05 | 00 |
-
-| Speaker Volume | Byte 04 | 17 | 18  | 37  |
+| Sound playback | Byte 04 | 13 | 17 | 18 |
 |---|---|---|---|---|
-| Low | 24 | 1A | 81 | 28 |
-| Medium | 24 | 1A | 81 | 4B |
-| High | 24 | 1A | 81 | 55 |
+| On | 20 | 04 | 04 | 00 |
+| Off | 20 | 04 | 05 | 00 |
 
-| Motion detect | Byte 04 | 17 | 18 | 33  | 34  |
+| Speaker Volume | Byte 04 | 13 | 17 | 18  | 37  |
 |---|---|---|---|---|---|
-| Low | 24 | 24 | 03 | xx | 19 |
-| Medium | 24 | 24 | 03 | xx | 32 |
-| High | 24 | 24 | 03 | xx | 4B |
-| Sound on | 24 | 24 | 03 | 00 | xx |
-| Sound off | 24 | 24 | 03 | 01 | xx |
+| Low | 24 | 08 | 1A | 81 | 28 |
+| Medium | 24 | 08 | 1A | 81 | 4B |
+| High | 24 | 08 | 1A | 81 | 55 |
 
-| Family | Variant | Byte 04 | 17 | 18 | 37  |
+| Motion detect | Byte 04 | 13 | 17 | 18 | 33  | 34  |
+|---|---|---|---|---|---|---|
+| Low | 24 | 08 | 24 | 03 | xx | 19 |
+| Medium | 24 | 08 | 24 | 03 | xx | 32 |
+| High | 24 | 08 | 24 | 03 | xx | 4B |
+| Sound on | 08 | 24 | 24 | 03 | 00 | xx |
+| Sound off | 08 | 24 | 24 | 03 | 01 | xx |
+
+| Family | Microphone sensitivity | Byte 04 | 13 | 17 | 18 | 37  |
 |---|---|---|---|---|---|
-| Microphone sensitivity toggle | Indoor (50Hz) | 24 | 60 | 03 | 01 |
-| Microphone sensitivity toggle | Outdoor (60Hz) | 24 | 60 | 03 | 00 |
+| Indoor (50Hz) | 24 | 08 | 60 | 03 | 01 |
+| Outdoor (60Hz) | 24 | 08  60 | 03 | 00 |
 
-| Picture rotation | Byte 04 | 17 | 18 | 37  |
-|---|---|---|---|---|
-| Normal | 24 | 70 | 03 | 00 |
-| Rotated | 24 | 70 | 03 | 03 |
+| Picture rotation | Byte 04 | 13 | 17 | 18 | 37  |
+|---|---|---|---|---|---|
+| Normal | 24 | 08 | 70 | 03 | 00 |
+| Rotated | 24 | 08 | 70 | 03 | 03 |
 
 ### Current status (?)
 (Sent immediately after channel setup and before video feed begins)

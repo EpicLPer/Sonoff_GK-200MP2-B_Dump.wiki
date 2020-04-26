@@ -142,6 +142,13 @@ Byte Value
 17   03
 ```
 
+### Microphone sensitivity toggle (indoor 50Hz / outdoor 60Hz)
+(How is the app and camera kept in sync? Check the response data?)
+```
+Byte Value 
+17   60
+```
+
 ### Picture rotation toggle right side up / upside down
 (How is the app and camera kept in sync? Check the response data?)
 ```

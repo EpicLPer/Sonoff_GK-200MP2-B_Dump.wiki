@@ -63,31 +63,6 @@ Command sent (37 or 40 bytes?)
 | 38 | ?? | Optional on some commands, 00 if present | 
 | 39 | ?? | Optional on some commands, 00 if present |
 
-Command (or response) acknowledgment (variable length, min 18 bytes)
-
-| Byte offset | Value | Purpose(?) |
-|---|---|---|
-| 0 | F1 | Constant - present in all commands / acks / responses |
-| 1 | D1 | Message acknowledgment? |
-| 2 | 00 | Constant? |
-| 3 | xx | Varies. 06 indicates one ack, 08 for two and 0C for four |
-| 4 | D1 | Constant |
-| 5 | 00 | Constant |
-| 6 | 00 | Constant |
-| 7 | 01 | Constant |
-| 8 | xx | Number of acks in this message (MSB) |
-| 9 | xx | Number of acts in this message (LSB) |
-| 10 | xx | Ack #1 MSB |
-| 11 | xx | Ack #1 LSB |
-| 12 | xx | Ack #2 MSB (or 00) |
-| 13 | xx | Ack #2 LSB (or 00) |
-| 14 | xx | Ack #3 MSB (or 00) |
-| 15 | xx | Ack #3 LSB (or 00) |
-| 16 | xx | Ack #4 MSB (or 00) |
-| 17 | xx | Ack #4 LSB (or 00) |
-
-| .. | .. | Packet size varies up to 42(?) bytes (11 acks) |
-
 Command template:
 =================
 
@@ -201,6 +176,32 @@ qq qq = MSB / LSB of the fourth command index
 ```
 0000  F1 D0 00 0C D1 00 00 01 xx xx yy yy zz zz qq qq 00 00
 ```
+
+Command (or response) acknowledgment (variable length, min 18 bytes)
+
+| Byte offset | Value | Purpose(?) |
+|---|---|---|
+| 0 | F1 | Constant - present in all commands / acks / responses |
+| 1 | D1 | Message acknowledgment? |
+| 2 | 00 | Constant? |
+| 3 | xx | Varies. 06 indicates one ack, 08 for two and 0C for four |
+| 4 | D1 | Constant |
+| 5 | 00 | Constant |
+| 6 | 00 | Constant |
+| 7 | 01 | Constant |
+| 8 | xx | Number of acks in this message (MSB) |
+| 9 | xx | Number of acts in this message (LSB) |
+| 10 | xx | Ack #1 MSB |
+| 11 | xx | Ack #1 LSB |
+| 12 | xx | Ack #2 MSB (or 00) |
+| 13 | xx | Ack #2 LSB (or 00) |
+| 14 | xx | Ack #3 MSB (or 00) |
+| 15 | xx | Ack #3 LSB (or 00) |
+| 16 | xx | Ack #4 MSB (or 00) |
+| 17 | xx | Ack #4 LSB (or 00) |
+| .. | .. | Packet size varies(?) in video feeds up to 42(?) bytes (11 acks client -> server...) |
+
+
 Keepalives
 ==========
 Sent back and forth while no other traffic is flowing e.g. video stream. Timeout seems to be around 1-2 seconds of silence before this is initiated.

@@ -197,6 +197,28 @@ Start video(?) response
 0030  00 00 00 00 00 00 00 00                          ........
 ```
 
+Command received acknowledgements:
+================================
+
+## Single command ack (18 byte message)
+xx xx = MSB / LSB of the command index
+```
+0000  F1 D0 00 06 D1 00 00 01 xx xx 00 00 00 00 00 00 00 00
+```
+## Twin command ack (18 byte message)
+xx xx = MSB / LSB of the command index
+yy yy = MSB / LSB of the second command index
+```
+0000  F1 D0 00 08 D1 00 00 01 xx xx yy yy 00 00 00 00 00 00
+```
+## Quad command ack (18 byte message)
+xx xx = MSB / LSB of the command index
+yy yy = MSB / LSB of the second command index
+zz zz = MSB / LSB of the third command index
+qq qq = MSB / LSB of the fourth command index
+```
+0000  F1 D0 00 0C D1 00 00 01 xx xx yy yy zz zz qq qq 00 00
+```
 Keepalives
 ==========
 Sent back and forth while no other traffic is flowing e.g. video stream. Timeout seems to be around 1-2 seconds of silence before this is initiated.

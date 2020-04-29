@@ -162,7 +162,7 @@ Start video(?) response
 
 Acknowledgments
 ===============
-Send back to confirm receipt of commands or data frames or responses.
+Send back to confirm receipt of commands, video/audio data or responses to commands.
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|

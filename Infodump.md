@@ -160,48 +160,17 @@ Start video(?) response
 0030  00 00 00 00 00 00 00 00                          ........
 ```
 
-Command received acknowledgements:
-================================
-
-## Single command ack (18 byte message)
-xx xx = MSB / LSB of the command index
-```
-0000  F1 D1 00 06 D1 00 00 01 xx xx 00 00 00 00 00 00 00 00
-```
-## Twin command ack (18 byte message)
-xx xx = MSB / LSB of the command index
-yy yy = MSB / LSB of the second command index
-```
-0000  F1 D1 00 08 D1 00 00 02 xx xx yy yy 00 00 00 00 00 00
-```
-## Quad command ack (18 byte message)
-xx xx = MSB / LSB of the command index
-yy yy = MSB / LSB of the second command index
-zz zz = MSB / LSB of the third command index
-qq qq = MSB / LSB of the fourth command index
-```
-0000  F1 D1 00 0C D1 00 00 04 xx xx yy yy zz zz qq qq 00 00
-```
-## Quin command ack (18 byte message)
-xx xx = MSB / LSB of the command index
-yy yy = MSB / LSB of the second command index
-zz zz = MSB / LSB of the third command index
-qq qq = MSB / LSB of the fourth command index
-rr rr = MSB / LSB of the fifth command index
-```
-0000  F1 D1 00 0E D1 00 00 05 xx xx yy yy zz zz qq qq rr rr
-```
-
 Command (or response) acknowledgment (variable length, min 18 bytes)
+====================================================================
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|
 | 0 | F1 | Constant - present in all commands / acks / responses |
 | 1 | D1 | Message acknowledgment? |
-| 2 | 00 | Constant? |
-| 3 | xx | Length in bytes. 06 indicates 1x two-byte ack, 08 for two and 0C for four, 0E for five |
+| 2 | 00 | Constant |
+| 3 | xx | Useful length in bytes. 06 indicates 1x two-byte ack, 08 for two and 0C for four, 26 for eleven |
 | 4 | D1 | Constant |
-| 5 | 00 | Constant |
+| 5 | 02 | Constant |
 | 6 | xx | Number of acks in this message (MSB) |
 | 7 | xx | Number of acts in this message (LSB) |
 | 8 | xx | Ack #1 MSB |
@@ -214,7 +183,11 @@ Command (or response) acknowledgment (variable length, min 18 bytes)
 | 15 | xx | Ack #4 LSB (or 00) |
 | 16 | xx | Ack #5 MSB (or 00) |
 | 17 | xx | Ack #5 LSB (or 00) |
-
+| 18 | xx | Ack #6 MSB (optional) |
+| 19 | xx | Ack #6 LSB (optional) |
+| 20 | xx | Ack #7 MSB (optional) |
+| 21 | xx | Ack #7 LSB (optional) |
+| .. | xx | etc to a maximum offset of 83? |
 
 Keepalives
 ==========

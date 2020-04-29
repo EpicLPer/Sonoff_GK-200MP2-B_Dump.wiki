@@ -47,7 +47,7 @@ Command sent (37 or 40 bytes?)
 | 3 | xx | 20 or 24, varies by command | 
 | 4 | D1 | Constant | 
 | 5 | 00 | Constant | 
-| 6 | xx | Message index (MSB) N.B. Server and client end maintain their own message index counters| 
+| 6 | xx | Message index (MSB) N.B. Server and client both maintain separate counters| 
 | 7 | xx | Message index (LSB) | 
 | 8 | 88 | Constant | 
 | 9 | 88 | Constant | 

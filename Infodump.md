@@ -33,77 +33,59 @@ Payload structures:
 
 Command sent (37 or 40 bytes?)
 
-| Byte | Value | Purpose(?) |
+| Byte offset | Value | Purpose(?) |
 |---|---|---|
-| 1 | F1 | Constant - present in all commands / acks / responses | 
-| 2 | D0 | Message sent | 
-| 3 | 00 | Constant | 
-| 4 | xx | 20 or 24, varies by command | 
-| 5 | D1 | Constant | 
-| 6 | 00 | Constant | 
-| 7 | xx | Message index (MSB) | 
-| 8 | xx | Message index (LSB) | 
+| 0 | F1 | Constant - present in all commands / acks / responses | 
+| 1 | D0 | Message sent | 
+| 2 | 00 | Constant | 
+| 3 | xx | 20 or 24, varies by command | 
+| 4 | D1 | Constant | 
+| 5 | 00 | Constant | 
+| 6 | xx | Message index (MSB) | 
+| 7 | xx | Message index (LSB) | 
+| 8 | 88 | Constant | 
 | 9 | 88 | Constant | 
-| 10 | 88 | Constant | 
+| 10 | 76 | Constant | 
 | 11 | 76 | Constant | 
-| 12 | 76 | Constant | 
-| 13 | xx | 04 or 08, varies by command | 
+| 12 | xx | 04 or 08, varies by command | 
+| 13 | 00 | Constant | 
 | 14 | 00 | Constant | 
 | 15 | 00 | Constant | 
-| 16 | 00 | Constant | 
+| 16 | xx | Varies by command | 
 | 17 | xx | Varies by command | 
-| 18 | xx | Varies by command | 
-| 19-32 | 00 | Constant | 
-| 33 | xx | Varies by command |
-| 34 | xx  | Varies by command | 
+| 18-31 | 00 | Constant | 
+| 32 | xx | Varies by command |
+| 33 | xx  | Varies by command | 
+| 34 | 00 | Constant | 
 | 35 | 00 | Constant | 
-| 36 | 00 | Constant | 
-| 37 | xx | Varies by command | 
+| 36 | xx | Varies by command | 
+| 37 | ?? | Optional on some commands, 00 if present | 
 | 38 | ?? | Optional on some commands, 00 if present | 
-| 39 | ?? | Optional on some commands, 00 if present | 
-| 40 | ?? | Optional on some commands, 00 if present |
-
-Response sent (variable length)
-
-| Byte | Value | Purpose(?) |
-|---|---|---|
-| 1 | F1 | Constant - present in all commands / acks / responses / acts | 
-| 2 | D0 | Message sent | 
-| 3 | 00 | Constant | 
-| 4 | xx | Varies... | 
-| 5 | D1 | Constant | 
-| 6 | xx | Varies (00 or 02) | 
-| 7 | xx | Count of incoming message copies received (MSB) ? | 
-| 8 | xx | Count of incoming message copies received (LSB) ? | 
-| 9 | xx | This response is related to message with index (MSB) | 
-| 10 | xx | This response is related to message with index (LSB) | 
-| 11 | xx | ?? | 
-| .. | .. | .. |
+| 39 | ?? | Optional on some commands, 00 if present |
 
 Command (or response) acknowledgment (variable length, min 18 bytes)
 
-| Byte | Value | Purpose(?) |
+| Byte offset | Value | Purpose(?) |
 |---|---|---|
-| 1 | F1 | Constant - present in all commands / acks / responses |
-| 2 | D1 | Message acknowledgment? |
-| 3 | 00 | Constant? |
-| 4 | 06 | Varies... |
-| 5 | D1 | Constant? |
-| 6 | 00 | Constant? |
-| 7 | xx | Number of acks in this message (MSB) |
-| 8 | xx | Number of acts in this message (LSB) |
-| 9 | xx | Ack #1 MSB |
-| 10 | xx | Ack #1 LSB |
-| 11 | xx | Ack #2 MSB (or 00) |
-| 12 | xx | Ack #2 LSB (or 00) |
-| 13 | xx | Ack #3 MSB (or 00) |
-| 14 | xx | Ack #3 LSB (or 00) |
-| 15 | xx | Ack #2 MSB (or 00) |
-| 16 | xx | Ack #2 LSB (or 00) |
-| 17 | xx | Ack #3 MSB (or 00) |
-| 18 | xx | Ack #3 LSB (or 00) |
-| 19 | xx | Ack #4 MSB (optional) |
-| 20 | xx | Ack #4 LSB (optional) |
+| 0 | F1 | Constant - present in all commands / acks / responses |
+| 1 | D1 | Message acknowledgment? |
+| 2 | 00 | Constant? |
+| 3 | xx | Varies. 06 indicates one ack, 08 for two and 0C for four |
+| 4 | D1 | Constant |
+| 5 | 00 | Constant |
+| 6 | 00 | Constant |
+| 7 | 01 | Constant |
+| 8 | xx | Number of acks in this message (MSB) |
+| 9 | xx | Number of acts in this message (LSB) |
+| 10 | xx | Ack #1 MSB |
+| 11 | xx | Ack #1 LSB |
+| 12 | xx | Ack #2 MSB (or 00) |
+| 13 | xx | Ack #2 LSB (or 00) |
+| 14 | xx | Ack #3 MSB (or 00) |
+| 15 | xx | Ack #3 LSB (or 00) |
+| 16 | xx | Ack #4 MSB (or 00) |
+| 17 | xx | Ack #4 LSB (or 00) |
+
 | .. | .. | Packet size varies up to 42(?) bytes (11 acks) |
 
 Command template:

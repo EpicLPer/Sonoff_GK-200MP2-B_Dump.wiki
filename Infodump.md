@@ -43,8 +43,8 @@ Command sent (37 or 40 bytes?)
 |---|---|---|
 | 0 | F1 | Constant - present in all commands / acks / responses | 
 | 1 | D0 | Message sent | 
-| 2 | 00 | Constant | 
-| 3 | xx | 20 or 24, varies by command | 
+| 2 | xx | Message length MSB | 
+| 3 | xx | Message length LSB | 
 | 4 | D1 | Constant | 
 | 5 | 00 | Constant | 
 | 6 | xx | Message index (MSB) N.B. Server and client both maintain separate counters| 
@@ -75,53 +75,59 @@ Command template:
 xx shows variable contents, fixed values as stated
 ```
 Byte  00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 ...
-Value F1 D0 00 xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
+Value F1 D0 xx xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
 ```
 
 Possible commands:
 ==================
 
-| Pan/Tilt | Byte 03 | 12 | 16 | 17 | 32 | 33  |
-|---|---|---|---|---|---|---|
-| Tilt up | 24 | 08 | 01 | 10 | 02 | 08 |
-| Tilt down | 24 | 08 | 01 | 10 | 01 | 08 |
-| Pan left | 24 | 08 | 01 | 10 | 06 | 08 |
-| Pan right | 24 | 08 | 01 | 10 | 03 | 08 |
+| Pan/Tilt | Byte 12 | 16 | 17 | 32 | 33  |
+|---|---|---|---|---|---|
+| Tilt up | 08 | 01 | 10 | 02 | 08 |
+| Tilt down | 08 | 01 | 10 | 01 | 08 |
+| Pan left | 08 | 01 | 10 | 06 | 08 |
+| Pan right | 08 | 01 | 10 | 03 | 08 |
 
-| Video definition | Byte 03 | 12 | 16 | 17 |
-|---|---|---|---|---|
-| Toggle SD/HD | 20 | 04 | 03 | 00 |
+| Video definition | Byte 12 | 16 | 17 |
+|---|---|---|---|
+| Toggle SD/HD | 04 | 03 | 00 |
 
 (How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
 
-| Video definition | Byte 03 | 12 | 16 | 17 |
+| Sound Monitor | Byte 12 | 16 | 17 |
+|---|---|---|---|
+| On | 04 | 04 | 00 |
+| Off | 04 | 05 | 00 |
+
+| Speaker Volume | Byte 12 | 16 | 17 | 36 |
 |---|---|---|---|---|
-| On | 20 | 04 | 04 | 00 |
-| Off | 20 | 04 | 05 | 00 |
+| Low | 0E | 1A | 81 | 28 |
+| Medium | 0E | 1A | 81 | 4B |
+| High | 0E | 1A | 81 | 55 |
 
-| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
+| Microphone Volume | Byte 12 | 16 | 17 | 36 |
+|---|---|---|---|---|
+| Low | 08 | 1A | 81 | 28 |
+| Medium | 08 | 1A | 81 | 4B |
+| High | 08 | 1A | 81 | 55 |
+
+| Motion Detection | Byte 12 | 16 | 17 | 32 | 33 |
 |---|---|---|---|---|---|
-| Low | 24 | 08 | 1A | 81 | 28 |
-| Medium | 24 | 08 | 1A | 81 | 4B |
-| High | 24 | 08 | 1A | 81 | 55 |
+| Low | 08 | 24 | 03 | xx | 19 |
+| Medium | 08 | 24 | 03 | xx | 32 |
+| High | 08 | 24 | 03 | xx | 4B |
+| Alarm on | 08 | 24 | 03 | 00 | xx |
+| Alarm off | 08 | 24 | 03 | 01 | xx |
 
-| Video definition | Byte 03 | 12 | 16 | 17 | 32 | 33 |
-|---|---|---|---|---|---|---|
-| Low | 24 | 08 | 24 | 03 | xx | 19 |
-| Medium | 24 | 08 | 24 | 03 | xx | 32 |
-| High | 24 | 08 | 24 | 03 | xx | 4B |
-| Sound on | 08 | 24 | 24 | 03 | 00 | xx |
-| Sound off | 08 | 24 | 24 | 03 | 01 | xx |
+| Microphone Sensitivity | Byte 12 | 16 | 17 | 36 |
+|---|---|---|---|---|
+| Indoor (50Hz) | 08 | 60 | 03 | 01 |
+| Outdoor (60Hz) | 08 | 60 | 03 | 00 |
 
-| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
-|---|---|---|---|---|---|
-| Indoor (50Hz) | 24 | 08 | 60 | 03 | 01 |
-| Outdoor (60Hz) | 24 | 08 | 60 | 03 | 00 |
-
-| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
-|---|---|---|---|---|---|
-| Normal | 24 | 08 | 70 | 03 | 00 |
-| Rotated | 24 | 08 | 70 | 03 | 03 |
+| Picture Orientation | Byte 12 | 16 | 17 | 36 |
+|---|---|---|---|---|
+| Normal | 08 | 70 | 03 | 00 |
+| Rotated | 08 | 70 | 03 | 03 |
 
 ### Current status (?)
 (Sent immediately after channel setup and before video feed begins)

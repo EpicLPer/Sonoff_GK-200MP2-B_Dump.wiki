@@ -68,38 +68,38 @@ Command template:
 
 xx shows variable contents, fixed values as stated
 ```
-Byte  01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 ...
+Byte  00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 ...
 Value F1 D0 00 xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
 ```
 
 Possible commands:
 ==================
 
-| Pan/Tilt | Byte 04 | 13 | 17 | 18 | 33  | 34  |
+| Pan/Tilt | Byte 03 | 12 | 16 | 17 | 32 | 33  |
 |---|---|---|---|---|---|---|
 | Tilt up | 24 | 08 | 01 | 10 | 02 | 08 |
 | Tilt down | 24 | 08 | 01 | 10 | 01 | 08 |
 | Pan left | 24 | 08 | 01 | 10 | 06 | 08 |
 | Pan right | 24 | 08 | 01 | 10 | 03 | 08 |
 
-| Video definition | Byte 04 | 13 | 17 | 18 |
+| Video definition | Byte 03 | 12 | 16 | 17 |
 |---|---|---|---|---|
 | Toggle SD/HD | 20 | 04 | 03 | 00 |
 
 (How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
 
-| Sound playback | Byte 04 | 13 | 17 | 18 |
+| Video definition | Byte 03 | 12 | 16 | 17 |
 |---|---|---|---|---|
 | On | 20 | 04 | 04 | 00 |
 | Off | 20 | 04 | 05 | 00 |
 
-| Speaker Volume | Byte 04 | 13 | 17 | 18  | 37  |
+| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
 |---|---|---|---|---|---|
 | Low | 24 | 08 | 1A | 81 | 28 |
 | Medium | 24 | 08 | 1A | 81 | 4B |
 | High | 24 | 08 | 1A | 81 | 55 |
 
-| Motion detect | Byte 04 | 13 | 17 | 18 | 33  | 34  |
+| Video definition | Byte 03 | 12 | 16 | 17 | 32 | 33 |
 |---|---|---|---|---|---|---|
 | Low | 24 | 08 | 24 | 03 | xx | 19 |
 | Medium | 24 | 08 | 24 | 03 | xx | 32 |
@@ -107,12 +107,12 @@ Possible commands:
 | Sound on | 08 | 24 | 24 | 03 | 00 | xx |
 | Sound off | 08 | 24 | 24 | 03 | 01 | xx |
 
-| Microphone sensitivity | Byte 04 | 13 | 17 | 18 | 37  |
+| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
 |---|---|---|---|---|---|
 | Indoor (50Hz) | 24 | 08 | 60 | 03 | 01 |
 | Outdoor (60Hz) | 24 | 08 | 60 | 03 | 00 |
 
-| Picture rotation | Byte 04 | 13 | 17 | 18 | 37  |
+| Video definition | Byte 03 | 12 | 16 | 17 | 36 |
 |---|---|---|---|---|---|
 | Normal | 24 | 08 | 70 | 03 | 00 |
 | Rotated | 24 | 08 | 70 | 03 | 03 |

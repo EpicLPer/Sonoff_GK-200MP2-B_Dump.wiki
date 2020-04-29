@@ -47,7 +47,7 @@ Command sent (37 or 40 bytes?)
 | 3 | xx | 20 or 24, varies by command | 
 | 4 | D1 | Constant | 
 | 5 | 00 | Constant | 
-| 6 | xx | Message index (MSB) | 
+| 6 | xx | Message index (MSB) N.B. Server and client end maintain their own message index counters| 
 | 7 | xx | Message index (LSB) | 
 | 8 | 88 | Constant | 
 | 9 | 88 | Constant | 
@@ -160,8 +160,9 @@ Start video(?) response
 0030  00 00 00 00 00 00 00 00                          ........
 ```
 
-Command (or response) acknowledgment (variable length, min 18 bytes)
-====================================================================
+Acknowledgments
+===============
+Send back to confirm receipt of commands or data frames or responses.
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|

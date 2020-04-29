@@ -166,13 +166,13 @@ Command received acknowledgements:
 ## Single command ack (18 byte message)
 xx xx = MSB / LSB of the command index
 ```
-0000  F1 D0 00 06 D1 00 00 01 xx xx 00 00 00 00 00 00 00 00
+0000  F1 D1 00 06 D1 00 00 01 xx xx 00 00 00 00 00 00 00 00
 ```
 ## Twin command ack (18 byte message)
 xx xx = MSB / LSB of the command index
 yy yy = MSB / LSB of the second command index
 ```
-0000  F1 D0 00 08 D1 00 00 01 xx xx yy yy 00 00 00 00 00 00
+0000  F1 D1 00 08 D1 00 00 02 xx xx yy yy 00 00 00 00 00 00
 ```
 ## Quad command ack (18 byte message)
 xx xx = MSB / LSB of the command index
@@ -180,7 +180,16 @@ yy yy = MSB / LSB of the second command index
 zz zz = MSB / LSB of the third command index
 qq qq = MSB / LSB of the fourth command index
 ```
-0000  F1 D0 00 0C D1 00 00 01 xx xx yy yy zz zz qq qq 00 00
+0000  F1 D1 00 0C D1 00 00 04 xx xx yy yy zz zz qq qq 00 00
+```
+## Quin command ack (18 byte message)
+xx xx = MSB / LSB of the command index
+yy yy = MSB / LSB of the second command index
+zz zz = MSB / LSB of the third command index
+qq qq = MSB / LSB of the fourth command index
+rr rr = MSB / LSB of the fifth command index
+```
+0000  F1 D1 00 0E D1 00 00 05 xx xx yy yy zz zz qq qq rr rr
 ```
 
 Command (or response) acknowledgment (variable length, min 18 bytes)
@@ -190,22 +199,21 @@ Command (or response) acknowledgment (variable length, min 18 bytes)
 | 0 | F1 | Constant - present in all commands / acks / responses |
 | 1 | D1 | Message acknowledgment? |
 | 2 | 00 | Constant? |
-| 3 | xx | Varies. 06 indicates one ack, 08 for two and 0C for four |
+| 3 | xx | Length in bytes. 06 indicates 1x two-byte ack, 08 for two and 0C for four, 0E for five |
 | 4 | D1 | Constant |
 | 5 | 00 | Constant |
-| 6 | 00 | Constant |
-| 7 | 01 | Constant |
-| 8 | xx | Number of acks in this message (MSB) |
-| 9 | xx | Number of acts in this message (LSB) |
-| 10 | xx | Ack #1 MSB |
-| 11 | xx | Ack #1 LSB |
-| 12 | xx | Ack #2 MSB (or 00) |
-| 13 | xx | Ack #2 LSB (or 00) |
-| 14 | xx | Ack #3 MSB (or 00) |
-| 15 | xx | Ack #3 LSB (or 00) |
-| 16 | xx | Ack #4 MSB (or 00) |
-| 17 | xx | Ack #4 LSB (or 00) |
-| .. | .. | Packet size varies(?) in video feeds up to 42(?) bytes (11 acks client -> server...) |
+| 6 | xx | Number of acks in this message (MSB) |
+| 7 | xx | Number of acts in this message (LSB) |
+| 8 | xx | Ack #1 MSB |
+| 9 | xx | Ack #1 LSB |
+| 10 | xx | Ack #2 MSB (or 00) |
+| 11 | xx | Ack #2 LSB (or 00) |
+| 12 | xx | Ack #3 MSB (or 00) |
+| 13 | xx | Ack #3 LSB (or 00) |
+| 14 | xx | Ack #4 MSB (or 00) |
+| 15 | xx | Ack #4 LSB (or 00) |
+| 16 | xx | Ack #5 MSB (or 00) |
+| 17 | xx | Ack #5 LSB (or 00) |
 
 
 Keepalives

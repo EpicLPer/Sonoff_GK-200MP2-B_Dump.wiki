@@ -99,13 +99,13 @@ Possible commands:
 | On | 04 | 04 | 00 |
 | Off | 04 | 05 | 00 |
 
-| Speaker Volume | Byte 12 | 16 | 17 | 36 |
+| Microphone Gain | Byte 12 | 16 | 17 | 36 |
 |---|---|---|---|---|
 | Low | 0E | 1A | 81 | 28 |
 | Medium | 0E | 1A | 81 | 4B |
 | High | 0E | 1A | 81 | 55 |
 
-| Microphone Gain | Byte 12 | 16 | 17 | 36 |
+| Speaker Volume | Byte 12 | 16 | 17 | 36 |
 |---|---|---|---|---|
 | Low | 08 | 1A | 81 | 28 |
 | Medium | 08 | 1A | 81 | 4B |

@@ -19,6 +19,12 @@ Source IP.      Source Port    Dest.IP.        Dest.Port      Payload          M
 192.168.0.129 : server_port -> 192.168.0.50. : client_port    (f1 42 00 ..)    Channel established?
 ```
 
+```aaaaa```: Random high port >1024 chosen at runtime
+```32108```: Fixed port for broadcast to the network on which the camera is always listening
+```server_port```: Random high port >1024 chosen at runtime by the camera for ongoing communication
+```client_port```: Random high port >1024 chosen at runtime by the client, can be the same as ```aaaaa``` above.
+
+
 Command protocol:
 =================
 Seems to follow this pattern, but some messages are repeated (and acknowledged as repeats in the acknowledgement).

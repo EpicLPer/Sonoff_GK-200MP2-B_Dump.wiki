@@ -105,7 +105,7 @@ Possible commands:
 | Medium | 0E | 1A | 81 | 4B |
 | High | 0E | 1A | 81 | 55 |
 
-| Microphone Volume | Byte 12 | 16 | 17 | 36 |
+| Microphone Gain | Byte 12 | 16 | 17 | 36 |
 |---|---|---|---|---|
 | Low | 08 | 1A | 81 | 28 |
 | Medium | 08 | 1A | 81 | 4B |

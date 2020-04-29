@@ -168,10 +168,10 @@ Send back to confirm receipt of commands, video/audio data or responses to comma
 |---|---|---|
 | 0 | F1 | Constant - present in all commands / acks / responses |
 | 1 | D1 | Message acknowledgment? |
-| 2 | 00 | Constant |
-| 3 | xx | Useful length in bytes. 06 indicates 1x two-byte ack, 08 for two and 0C for four, 26 for eleven |
+| 2 | xx | Message Length MSB |
+| 3 | xx | Message Length LSB, counting from after this byte |
 | 4 | D1 | Constant |
-| 5 | 02 | Constant |
+| 5 | xx | Usually 02, less often 00 |
 | 6 | xx | Number of acks in this message (MSB) |
 | 7 | xx | Number of acts in this message (LSB) |
 | 8 | xx | Ack #1 MSB |

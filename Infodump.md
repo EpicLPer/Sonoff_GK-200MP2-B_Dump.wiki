@@ -200,25 +200,11 @@ Keepalives
 ==========
 Sent back and forth while no other traffic is flowing e.g. video stream. Timeout seems to be around 1-2 seconds of silence before this is initiated.
 
-Either side (client or server) starts the keepalive exchange with a message containing a 4 byte payload:
-```
-F1 E0 00 00
-```
-The other side first responds with
-```
-F1 E1 00 00 
-```
-Then the two switch roles, the other side sends
-```
-F1 E0 00 00
-```
-And the original initiator completes the keep alive by responding
-```
-F1 E1 00 00 
-```
+Either side (client or server) starts the keepalive exchange with a message containing a 4 byte payload:```F1 E0 00 00```. The other side responds with ```F1 E1 00 00```.
 
-
-
+Teardown
+========
+If the server doesn't want to talk to the client any more, it sends a 4-byte payload: ```F1 F0 00 00```
 
 Video frames
 ============

@@ -2,6 +2,33 @@ Here I'll probably put info before I format it properly into their own pages so 
 
 ----
 
+Protocol overview
+=================
+
+(C = client, S = server/Sonoff camera)
+```
+C => broadcast to local LAN on port 32108
+S => replies to the client’s originating port from the (new?) port its listening on with a cookie
+C => returns the cookie to the server’s listening port directly
+S => replies with a slightly modified version of the cookie indicating success
+C => sends a ‘client initialising’ packet - client command index reset to 0
+S => sends acknowledgement
+S => sends a ‘server initialising’ packet - server command index reset to 0
+C => sends acknowledgment
+```
+From this point on if there’s a gap of > 1250 msec a “Keepalive” exchange is triggered:
+```
+S => sends “Marco”
+C => replies with “Polo”
+C => sends “Marco”
+S => replies with "Polo
+```
+This will keep the channel open until the client sends a command which the server will acknowledge as above, with the command index incrementing by one each time.
+
+This works even if the camera is isolated from the WAN (it still makes DNS requests of the local DHCP-supplied resolver), and the RTSP streams can be opened while the camera motion is triggered as above.
+
+I have not yet figured out if it’s possible to enable the RTSP stream / set the password without using the app however, but hopefully others might be interested and can help take this reverse engineering further?
+
 Channel discovery:
 ==================
 The camera will respond to a UDP broadcast on the local LAN with a payload of 4 bytes (```f1 30 00 00```) sent to port ```32108```. The response will be sent as a unicast to the source port of the machine that sent the broadcast.

@@ -51,6 +51,20 @@ Source IP.      Source Port    Dest.IP.        Dest.Port      Payload          M
 ```server_port```: Random high port >1024 chosen at runtime by the camera for ongoing communication
 ```client_port```: Random high port >1024 chosen at runtime by the client, can be the same as ```aaaaa``` above.
 
+Cookie format:
+==============
+The payload of the cookie contains a 4-byte header then the encoded serial number of the camera as follows:
+
+| Byte offset | Value | Purpose(?) |
+|---|---|---|
+| 0 - 3 | F1 41 00 14 | Constant - present in all cookies | 
+| 4 - 7 | 45 57 4c 4b | "EWLK" - first third of the serial number | 
+| 8 - 15 | xx xx xx xx xx xx xx xx | Hexadecimal representation of the numeric in the serial number | 
+| 16 - 20 | xx xx xx xx xx | ASCII representation of the alphanumeric suffix in the serial number | 
+| 21 - 23 | 00 00 00 | Constant | 
+
+So my camera with serial number "EWLK-057746-HRWYT" is represented by this cookie:
+```f1	41	00	14	45	57	4c	4b	00	00	00	00	00	00	e1	92	48	52	57	59	54	00	00	00```
 
 Command protocol:
 =================

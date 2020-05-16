@@ -206,6 +206,13 @@ Current status(?) response
 00000030:  00 00 00 00 00 00 00 00                           |........|
 ```
 
+### Video stream stopped (from camera to client)
+```
+00000000:  f1 d0 00 20 d1 00 00 19  88 88 76 76 04 00 00 00  |... ......vv....|
+00000010:  13 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+00000020:  00 00 00 00                                       |....|
+```
+
 Acknowledgments
 ===============
 Send back to confirm receipt of commands, video/audio data or responses to commands.

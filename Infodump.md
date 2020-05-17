@@ -110,7 +110,7 @@ Command sent (variable length)
 | 38 | ?? | Optional on some commands, 00 if present | 
 | 39 | ?? | Optional on some commands, 00 if present |
 
-Longer messages are also seen, with concatenated 28-byte sections that start with ```88 88 76 76``` e.g. in byte offsets 36-63; 64-91; 92-119
+Longer "multi-command" messages are also seen, with concatenated 28-byte sections that start with ```88 88 76 76``` e.g. in byte offsets 36-63; 64-91; 92-119
 
 Command template:
 =================

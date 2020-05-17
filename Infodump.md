@@ -78,7 +78,7 @@ Seems to follow this pattern, but some messages are repeated (and acknowledged a
 Payload structures:
 ==================
 
-Command sent (37 or 40 bytes?)
+Command sent (variable length)
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|
@@ -109,6 +109,8 @@ Command sent (37 or 40 bytes?)
 | 37 | ?? | Optional on some commands, 00 if present | 
 | 38 | ?? | Optional on some commands, 00 if present | 
 | 39 | ?? | Optional on some commands, 00 if present |
+
+Longer messages are also seen, with concatenated 28-byte sections that start with ```88 88 76 76``` e.g. in byte offsets 36-63; 64-91; 92-119
 
 Command template:
 =================

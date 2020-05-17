@@ -205,6 +205,8 @@ Current status(?) response
 00000020:  03 00 00 00 80 02 00 00  68 01 00 00 52 00 00 00  |........h...R...|
 00000030:  00 00 00 00 00 00 00 00                           |........|
 ```
+Bytes 36 & 37 are the horizontal resolution (little endian) 0x80 0x02 = (16*8 + 256*2) = 640 (SD stream)
+Bytes 40 & 41 are the vertical resolution (little endian) 0x68 0x01 = (16*6 + 8 + 256*1) = 360 (SD stream)
 
 ### Video stream stopped (from camera to client)
 ```

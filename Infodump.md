@@ -133,8 +133,8 @@ Possible commands:
 
 | Video stream | Byte 12 | 16 | 32 |
 |---|---|---|---|
-| Start SD 640x360 | 14 | 01 | 01 |
-| Start HD 1920x1080 | 14 | 01 | 02 |
+| Start SD 640x360 | 14 | 01 | 02 |
+| Start HD 1920x1080 | 14 | 01 | 01 |
 | Stop stream | 14 | 03 | 00 |
 
 (The video resolution is also passed back in the message from the camera to announce the video stream, after the start request is received from the client)

@@ -135,7 +135,17 @@ Possible commands:
 |---|---|---|---|
 | Toggle SD/HD | 04 | 03 | 00 |
 
-(How does the app stay in sync with the camera to know whether it's currently SD/HD, or does this only show up in the format of the video frames?)
+(N.B. this looks incorrect for "switch video definition" as it clashes with the "Stop video" message below)
+
+| Video - start streaming | Byte 12 | 16 | 32 |
+|---|---|---|---|
+| Toggle SD/HD | 14 | 01 | 02 |
+
+(The video resolution is passed in the message from the camera to announce the video stream, after the start request is received from the client)
+
+| Video - stop streaming | Byte 12 | 16 |
+|---|---|---|
+| Toggle SD/HD | 04 | 03 |
 
 | Sound Monitor | Byte 12 | 16 | 17 |
 |---|---|---|---|

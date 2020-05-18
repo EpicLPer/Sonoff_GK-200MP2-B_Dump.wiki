@@ -87,7 +87,7 @@ Command sent (variable length)
 | 2 | xx | Message length MSB | 
 | 3 | xx | Message length LSB | 
 | 4 | D1 | Constant | 
-| 5 | 00 | Constant | 
+| 5 | 00 / 02 | Constant; 00 = Commands, 02 = Video frames | 
 | 6 | xx | Message index (MSB) N.B. Server and client both maintain separate counters| 
 | 7 | xx | Message index (LSB) | 
 | 8 | 88 | Constant | 
@@ -228,7 +228,7 @@ Send back to confirm receipt of commands, video/audio data or responses to comma
 | 2 | xx | Message Length MSB |
 | 3 | xx | Message Length LSB, counting from after this byte |
 | 4 | D1 | Constant |
-| 5 | xx | Usually 02, less often 00 |
+| 5 | xx | 00 for command acknowledgement, 02 for video frames |
 | 6 | xx | Number of acks in this message (MSB) |
 | 7 | xx | Number of acts in this message (LSB) |
 | 8 | xx | Ack #1 MSB |

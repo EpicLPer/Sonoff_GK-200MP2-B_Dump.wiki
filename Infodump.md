@@ -174,7 +174,7 @@ Possible commands:
 | Normal | 08 | 70 | 03 | 00 |
 | Rotated | 08 | 70 | 03 | 03 |
 
-### Current status (?)
+### Client setup
 (Sent immediately after channel setup and before video feed begins)
 Bytes 07-08 are set to 00 00 - resetting command counter?
 
@@ -187,19 +187,11 @@ Bytes 07-08 are set to 00 00 - resetting command counter?
 0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0060  00 00 00 00 00 00 00 00                          ........
 ```
-Current status(?) response
+Camera setup(?) sent by camera after client init above is acknowledged
 ```
 0000  F1 D0 00 28 D1 00 00 00 88 88 76 76 0C 00 00 00  ...(......vv....
 0010  10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0020  00 00 00 00 00 00 00 00 07 00 00 01              ............
-```
-
-### Video request (from client to camera)
-```
-0000  F1 D0 00 34 D1 00 00 01 88 88 76 76 18 00 00 00  ...4......vv....
-0010  02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-0020  03 00 00 00 80 02 00 00 68 01 00 00 52 00 00 00  ........h...R...
-0030  00 00 00 00 00 00 00 00                          ........
 ```
 
 ### Video stream announcement (from camera to client)
@@ -209,8 +201,13 @@ Current status(?) response
 00000020:  03 00 00 00 80 02 00 00  68 01 00 00 52 00 00 00  |........h...R...|
 00000030:  00 00 00 00 00 00 00 00                           |........|
 ```
-Bytes 36 & 37 are the horizontal resolution (little endian) 0x80 0x02 = (16*8 + 256*2) = 640 (SD stream)
-Bytes 40 & 41 are the vertical resolution (little endian) 0x68 0x01 = (16*6 + 8 + 256*1) = 360 (SD stream)
+Bytes 36 & 37 are the horizontal resolution (little endian)
+* 0x80 0x02 = (16 * 8 +  256 * 2) = 640 (SD stream)
+* 0x80 0x07 = (16 * 8 + 256 * 7) = 1920 (HD Stream)
+
+Bytes 40 & 41 are the vertical resolution (little endian)
+* 0x68 0x01 = (16 * 6 + 8 + 256 * 1) = 360 (SD stream)
+* 0x38 0x04 = (16 * 3 + 8 + 256 * 4) = 1020 (HD stream)
 
 ### Video stream stopped (from camera to client)
 ```

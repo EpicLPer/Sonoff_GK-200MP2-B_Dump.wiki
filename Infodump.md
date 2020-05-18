@@ -131,21 +131,13 @@ Possible commands:
 | Pan left | 08 | 01 | 10 | 06 | 08 |
 | Pan right | 08 | 01 | 10 | 03 | 08 |
 
-| Video definition | Byte 12 | 16 | 17 |
+| Video stream | Byte 12 | 16 | 32 |
 |---|---|---|---|
-| Toggle SD/HD | 04 | 03 | 00 |
+| Start SD 640x360 | 14 | 01 | 01 |
+| Start HD 1920x1080 | 14 | 01 | 02 |
+| Stop stream | 14 | 03 | 00 |
 
-(N.B. this looks incorrect for "switch video definition" as it clashes with the "Stop video" message below)
-
-| Video - start streaming | Byte 12 | 16 | 32 |
-|---|---|---|---|
-| Toggle SD/HD | 14 | 01 | 02 |
-
-(The video resolution is passed in the message from the camera to announce the video stream, after the start request is received from the client)
-
-| Video - stop streaming | Byte 12 | 16 |
-|---|---|---|
-| Toggle SD/HD | 04 | 03 |
+(The video resolution is also passed back in the message from the camera to announce the video stream, after the start request is received from the client)
 
 | Sound Monitor | Byte 12 | 16 | 17 |
 |---|---|---|---|

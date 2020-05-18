@@ -75,10 +75,12 @@ Seems to follow this pattern, but some messages are repeated (and acknowledged a
 1. Response sent
 1. Acknowledgement of response received
 
-Payload structures:
+Payload structure:
 ==================
 
-Command sent (variable length)
+Messages are variable length, both individually and when concatenated into larger payloads.
+
+### Message header
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|
@@ -86,43 +88,49 @@ Command sent (variable length)
 | 1 | D0 | Message sent | 
 | 2 | xx | Message length MSB | 
 | 3 | xx | Message length LSB | 
+
+### Channel identification and message sequence number
+
+| Byte offset | Value | Purpose(?) |
+|---|---|---|
 | 4 | D1 | Constant | 
 | 5 | 00 / 02 | Constant; 00 = Commands, 02 = Video frames | 
 | 6 | xx | Message index (MSB) N.B. Server and client both maintain separate counters| 
-| 7 | xx | Message index (LSB) | 
+| 7 | xx | Message index (LSB) |
+
+
+### Command header
+ 
+| Byte offset | Value | Purpose(?) |
+|---|---|---|
 | 8 | 88 | Constant | 
 | 9 | 88 | Constant | 
 | 10 | 76 | Constant | 
 | 11 | 76 | Constant | 
+
+### Command payload
+
+| Byte offset | Value | Purpose(?) |
+|---|---|---|
 | 12 | xx | 04 or 08, varies by command | 
-| 13 | 00 | Constant | 
-| 14 | 00 | Constant | 
-| 15 | 00 | Constant | 
+| 13 | 00 | Constant so far | 
+| 14 | 00 | Constant so far | 
+| 15 | 00 | Constant so far | 
 | 16 | xx | Varies by command | 
 | 17 | xx | Varies by command | 
-| 18-31 | 00 | Constant | 
+| 18-31 | 00 | Constant so far | 
 | 32 | xx | Varies by command |
 | 33 | xx  | Varies by command | 
-| 34 | 00 | Constant | 
-| 35 | 00 | Constant | 
+| 34 | 00 | Constant so far | 
+| 35 | 00 | Constant so far | 
 | 36 | xx | Varies by command | 
-| 37 | ?? | Optional on some commands, 00 if present | 
-| 38 | ?? | Optional on some commands, 00 if present | 
-| 39 | ?? | Optional on some commands, 00 if present |
 
-Longer "multi-command" messages are also seen, with concatenated 28-byte sections that start with ```88 88 76 76``` e.g. in byte offsets 36-63; 64-91; 92-119
+Individual commands can be longer than this one.
+Subsequent commands can be appended in a single message, simply concatenating another command header ```88 88 76 76``` and then the next variable-length command payload. One, two and four commands have been seen in a single message.
 
-Command template:
-=================
-
-xx shows variable contents, fixed values as stated
-```
-Byte  00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 ...
-Value F1 D0 xx xx D1 00 xx xx 88 88 76 76 xx 00 00 00 xx xx ...
-```
-
-Possible commands:
+Commands understood so far 
 ==================
+(Byte offsets assume a single command per message)
 
 | Pan/Tilt | Byte 12 | 16 | 17 | 32 | 33  |
 |---|---|---|---|---|---|
@@ -174,6 +182,9 @@ Possible commands:
 | Normal | 08 | 70 | 03 | 00 |
 | Rotated | 08 | 70 | 03 | 03 |
 
+Less well understood messages 
+==================
+
 ### Client setup
 (Sent immediately after channel setup and before video feed begins)
 Bytes 07-08 are set to 00 00 - resetting command counter?
@@ -186,6 +197,7 @@ Bytes 07-08 are set to 00 00 - resetting command counter?
 0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0060  00 00 00 00 00 00 00 00                          ........
+
 ```
 Camera setup(?) sent by camera after client init above is acknowledged
 ```
@@ -218,7 +230,7 @@ Bytes 40 & 41 are the vertical resolution (little endian)
 
 Acknowledgments
 ===============
-Send back to confirm receipt of commands, video/audio data or responses to commands.
+Send back to confirm receipt of commands, video/audio data or responses to commands. Minimum payload of 18 bytes, padded with zeroes if there are less than five acks in the message, but can be longer. Maximum payload seen for multiple video frames (84 bytes) included 38 message acknowledgements.
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|
@@ -258,6 +270,8 @@ If the server doesn't want to talk to the client any more, it sends a 4-byte pay
 
 Video frames
 ============
+
+Video is raw h.264 data, encoded in variable lengths from byte offset 8 onwards in the message. Concatenating these payloads results in a file that's playable with ffmpeg or vlc using the command line ```-demux h264``` option. Video frames are distinguished as channel ```D1 02``` and have a distinct message sequence counter from the other ```D1 00``` commands sent from the camera.
 
 First video frames received:
 ```

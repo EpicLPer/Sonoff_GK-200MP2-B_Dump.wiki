@@ -209,7 +209,7 @@ Camera setup(?) sent by camera after client init above is acknowledged
 ### Audio stream (from camera to client)
 
 | Audio "get" control | Byte 12 | 16 |
-|---|---|---|---|---|
+|---|---|---|
 | Start | 04 | 04 |
 | Stop | 04 | 05 |
 
@@ -219,7 +219,7 @@ Payload encoding to be determined....
 ### Audio stream (from client to camera)
 
 | Audio "send" control | Byte 12 | 16 | 36 |
-|---|---|---|---|---|---|
+|---|---|---|---|
 | Start | 10 | 06 | 01 |
 | Stop | 04 | 07 | 00 |
 

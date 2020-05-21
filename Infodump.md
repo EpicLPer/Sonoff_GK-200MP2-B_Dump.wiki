@@ -206,23 +206,26 @@ Camera setup(?) sent by camera after client init above is acknowledged
 0020  00 00 00 00 00 00 00 00 07 00 00 01              ............
 ```
 
+### Audio stream (from camera to client)
+
+| Audio "get" control | Byte 12 | 16 |
+|---|---|---|---|---|
+| Start | 04 | 04 |
+| Stop | 04 | 05 |
+
 ### Audio stream (from client to camera)
 
-| Audio stream control | Byte 12 | 16 | 36 |
+| Audio "send" control | Byte 12 | 16 | 36 |
 |---|---|---|---|---|---|
 | Start | 10 | 06 | 01 |
 | Stop | 04 | 07 | 00 |
-
-| Audio data | Byte 12 | 16 | 36 |
-|---|---|---|---|---|---|
-| Start | 10 | 06 | 01 |
-| Stop | 04 | 07 | 00 |
-
 
 Audio frames (Client to camera)
 ============
 
-Header ```f1 d0 01 54 d1 01 xx xx f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00``` followed by a (fixed? 340 byte payload - possibly simple 8-bit WAV?)
+Header ```f1 d0 01 54 d1 01 xx xx f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00``` followed by a (fixed?) 340 byte payload.
+
+Audio data is encoded as 8kHz, mono, A-law
 
 e.g.
 

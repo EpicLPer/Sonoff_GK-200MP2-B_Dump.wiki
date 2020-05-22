@@ -213,9 +213,7 @@ Camera setup(?) sent by camera after client init above is acknowledged
 | Start | 04 | 04 |
 | Stop | 04 | 05 |
 
-Header ```f1 d0 01 24 d1 02 xx xx``` followed by a (fixed?) 288 byte payload.
-Payload encoding to be determined....
-
+Format?? To be determined.
 ### Audio stream (from client to camera)
 
 | Audio "send" control | Byte 12 | 16 | 36 |

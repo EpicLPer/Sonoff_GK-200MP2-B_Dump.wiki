@@ -206,53 +206,50 @@ Camera setup(?) sent by camera after client init above is acknowledged
 0020  00 00 00 00 00 00 00 00 07 00 00 01              ............
 ```
 
-### Audio stream (from camera to client)
+Audio frames (Camera to client)
+============
 
-| Audio "get" control | Byte 12 | 16 |
+| Get Audio | Byte 12 | 16 |
 |---|---|---|
 | Start | 04 | 04 |
 | Stop | 04 | 05 |
 
-Format?? To be determined.
-### Audio stream (from client to camera)
+Format is 8kHz, mono, A-law encoded, with some mystery data on the front...
 
-| Audio "send" control | Byte 12 | 16 | 36 |
-|---|---|---|---|
-| Start | 10 | 06 | 01 |
-| Stop | 04 | 07 | 00 |
+```
+  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 32 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50...
+|-----|-----|-----|-----|-----------|-----------------------------------------------------------------------------------|-----------------------------------
+|-Hdr-|-Len-|-Ch.-|-Num-|-AudioData-|-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???-???---|----- 8kHz, mono, A-Law audio! ----
+------------------------------------------------------------------------------------------------------------------------|-----------------------------------
+ f1 d0 04 04 d1 02 00 ef f2 0f 86 19 00 05 00 00 1f e0 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 52 00 00 00 00 00 00 00 52 5d 5c 5f 5e 59 58 5b 5a 5a 45 44 
+ f1 d0 04 04 d1 02 00 f2 f2 0f 86 19 00 05 00 00 bf e0 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 52 00 00 00 00 00 00 00 5f 5f 59 58 5b 5a 5a 44 44 47 46 41 
+ f1 d0 04 04 d1 02 00 f6 f2 0f 86 19 00 05 00 00 5f e1 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 52 00 00 00 00 00 00 00 5f 5e 59 58 5b 5a 45 44 47 47 46 46 
+ f1 d0 04 04 d1 02 00 fc f2 0f 86 19 00 05 00 00 9f e2 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 52 00 00 00 00 00 00 00 dd c6 cf f5 f7 f6 f1 f1 f7 f4 f4 f4 
+ f1 d0 04 04 d1 02 01 00 f2 0f 86 19 00 05 00 00 3f e3 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 52 00 00 00 00 00 00 00 46 46 47 47 45 45 5b 58 58 58 5a 45 
+```
 
 Audio frames (Client to camera)
 ============
 
-Header ```f1 d0 01 54 d1 01 xx xx f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00``` followed by a (fixed?) 340 byte payload.
+| Send Audio | Byte 12 | 16 | 36 |
+|---|---|---|---|
+| Start | 10 | 06 | 01 |
+| Stop | 04 | 07 | 00 |
 
 Audio data is encoded as 8kHz, mono, A-law
 
 e.g.
 
 ```
-00000000:  f1 d0 01 54 d1 01 00 6f  f2 0f 86 19 40 01 00 00  |...T...o....@...|
-00000010:  00 00 00 00 00 00 00 00  a4 82 34 27 25 03 b4 a4  |..........4'%...|
-00000020:  a5 86 37 27 3a 1a b1 a7  bb 90 3d 26 3b 65 be a1  |..7':.....=&;e..|
-00000030:  b9 7a 25 20 3f 9e a7 a3  b2 0c 21 20 37 b7 a0 a1  |.z% ?.....! 7...|
-00000040:  82 3d 23 27 16 b8 a3 ba  73 25 20 3f 9d a4 a1 b2  |.=#'....s% ?....|
-00000050:  04 24 26 31 87 a5 a7 b7  04 3b 25 37 9b b9 a5 b7  |.$&1.....;%7....|
-00000060:  1f 3e 3a 37 9c bf ba b4  1f 3e 3a 34 98 b9 ba b5  |.>:7.....>:4....|
-00000070:  07 38 3a 08 83 bb bb 8d  09 3a 38 05 b7 a5 be e9  |.8:......:8.....|
-00000080:  33 24 3d f5 bf a4 b3 17  38 27 30 9e bb a7 b1 1a  |3$=.....8'0.....|
-00000090:  3a 27 36 85 bb a4 b6 1a  3a 27 31 9b ba a7 b0 1b  |:'6.....:'1.....|
-000000a0:  25 26 33 9a a4 a1 b2 04  24 20 33 81 a7 a0 b0 0c  |%&3.....$ 3.....|
-000000b0:  26 20 37 b5 a1 a1 89 30  20 27 04 bf a3 a4 e3 3b  |& 7....0 '.....;|
-000000c0:  23 3b ec a4 a3 bf 04 27  20 30 8f a6 a6 b5 35 26  |#;.....' 0....5&|
-000000d0:  27 02 b7 a7 ba 9b 36 24  3e 17 b1 ba bd e3 36 38  |'.....6$>.....68|
-000000e0:  30 61 b4 bf b1 e9 09 32  31 12 83 b3 b0 84 07 33  |0a.....21......3|
-000000f0:  32 03 84 bd bf 8c 01 3e  38 02 8e a5 bb 84 36 27  |2......>8.....6'|
-00000100:  3b 6b bf a1 b9 67 25 20  3d 85 a7 a1 b1 09 26 21  |;k...g% =.....&!|
-00000110:  35 b4 a1 a6 8d 31 21 24  01 b0 a6 a5 84 31 27 3a  |5....1!$.....1':|
-00000120:  04 b4 a5 b8 86 08 3b 39  00 8d be be 82 01 3f 3e  |......;9......?>|
-00000130:  0d 86 bf be 8d 03 39 39  00 8e bb b9 85 34 25 3e  |......99.....4%>|
-00000140:  16 b1 a5 bd cd 33 3a 30  e6 b2 b8 b4 14 32 3f 08  |.....3:0.....2?.|
-00000150:  9c b3 bc 8d 05 32 3d 00                           |.....2=.|
+  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 32 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50...
+|-----|-----|-----|-----|-----------|-----------------------------------------------------------------------------------|-----------------------------------
+|-Hdr-|-Len-|-Ch.-|-Num-|-AudioData-|--???-???-???-???-???-???-???-???--|----- 8kHz, mono, A-Law audio! ----
+------------------------------------------------------------------------------------------------------------------------|-----------------------------------
+ f1 d0 01 54 d1 01 00 12 f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00 db c5 c6 c0 c3 c3 c0 c7 c4 c4 c5 c7 c6 c1 c0 c0 c0 c2 cd c3 c0 c1 c7 c5 d8 d3 d4 56
+ f1 d0 01 54 d1 01 00 13 f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00 d1 d0 d0 d3 d3 d3 d0 d2 d2 d3 d3 d0 d1 d6 d6 d7 d7 d4 d5 55 54 54 54 54 57 57 57 55
+ f1 d0 01 54 d1 01 00 14 f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00 54 d5 d5 55 54 54 54 57 d5 54 d5 54 d4 54 55 d5 d4 54 55 d7 54 d4 d4 d5 d4 d5 55 d5
+ f1 d0 01 54 d1 01 00 15 f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00 7c 17 62 60 6f c6 c4 4e f5 ef e7 e3 95 e7 e6 e1 f4 64 40 65 60 7e 7f 60 44 d8 48 da
+
 ```
 ...etc.
 
@@ -272,6 +269,22 @@ Bytes 40 & 41 are the vertical resolution (little endian)
 * 0x68 0x01 = (16 * 6 + 8 + 256 * 1) = 360 (SD stream)
 * 0x38 0x04 = (16 * 3 + 8 + 256 * 4) = 1020 (HD stream)
 
+Video frames
+============
+
+Video is raw h.264 data, encoded in variable lengths from byte offset 8 onwards in the message. Concatenating these payloads results in a file that's playable with ffmpeg, or vlc using the command line ```-demux h264``` option. Video frames are distinguished as channel ```D1 02``` and have a distinct message sequence counter from the other ```D1 00``` commands sent from the camera.
+
+```
+  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 32 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50...
+|-----|-----|-----|-----|-----------|-----------------------------------------------------------------------------------------------------------------------
+|-Hdr-|-Len-|-Ch.-|-Num-|-VideoData-|-----             h.264 encoded (AVC, Main@L3 format profile, 10.0 fps, YUV, 4:2:0, 8bit Progressive)             -----
+|-----|-----|-----|-----|-----------|-----------------------------------------------------------------------------------------------------------------------
+ f1 d0 04 04 d1 02 02 4c f1 0f 86 19 68 5a 00 00 a8 a3 0e 00 01 00 00 00 61 e3 0c 00 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 01 47 4d 40 1e 99 a0 28 0b
+ f1 d0 04 04 d1 02 02 63 f1 0f 86 19 b4 09 00 00 0c a4 0e 00 02 00 00 00 62 e3 0c 00 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 01 41 e0 1d 5c 77 04 c0 85
+ f1 d0 04 04 d1 02 02 6a f1 0f 86 19 2f 5c 00 00 38 a5 0e 00 01 00 00 00 65 e3 0c 00 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 01 47 4d 40 1e 99 a0 28 0b
+ f1 d0 04 04 d1 02 02 82 f1 0f 86 19 f8 06 00 00 9c a5 0e 00 02 00 00 00 66 e3 0c 00 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 01 41 e0 1d 5c 77 05 44 50
+```
+
 ### Video stream stopped (from camera to client)
 ```
 00000000:  f1 d0 00 20 d1 00 00 19  88 88 76 76 04 00 00 00  |... ......vv....|
@@ -279,9 +292,9 @@ Bytes 40 & 41 are the vertical resolution (little endian)
 00000020:  00 00 00 00                                       |....|
 ```
 
-Acknowledgments
-===============
-Send back to confirm receipt of commands, video/audio data or responses to commands. Minimum payload of 18 bytes, padded with zeroes if there are less than five acks in the message, but can be longer. Maximum payload seen for multiple video frames (84 bytes) included 38 message acknowledgements.
+Message acknowledgments
+=======================
+Sent back to confirm receipt of commands, video/audio data or responses to commands. Minimum payload of 18 bytes, padded with zeroes if there are less than five acks in the message, but can be longer. Maximum payload seen for multiple video frames (84 bytes) included 38 message acknowledgements.
 
 | Byte offset | Value | Purpose(?) |
 |---|---|---|
@@ -318,76 +331,3 @@ Either side (client or server) starts the keepalive exchange with a message cont
 Teardown
 ========
 If the server doesn't want to talk to the client any more, it sends a 4-byte payload: ```F1 F0 00 00```
-
-Video frames
-============
-
-Video is raw h.264 data, encoded in variable lengths from byte offset 8 onwards in the message. Concatenating these payloads results in a file that's playable with ffmpeg or vlc using the command line ```-demux h264``` option. Video frames are distinguished as channel ```D1 02``` and have a distinct message sequence counter from the other ```D1 00``` commands sent from the camera.
-
-First video frames received:
-```
-0000  F1 D0 04 04 D1 02 00 01 F1 0F 86 19 63 4B 00 00  ............cK..
-0010  F4 E3 81 00 01 00 00 00 61 66 0A 00 01 00 00 00  ........af......
-0020  03 00 00 00 00 00 00 00 00 00 00 01 47 4D 40 1E  ............GM@.
-0030  99 A0 28 0B FE 58 40 00 00 FA 00 00 13 88 21 00  ..(..X@.......!.
-0040  00 00 01 48 EE 3C 80 00 00 00 01 45 B8 02 08 FF  ...H.<.....E....
-<snipped>
-0000  F1 D0 04 04 D1 02 00 02 D9 A0 7A 96 74 7D 5C CB  ..........z.t}\.
-0010  D5 B5 40 90 54 B1 29 21 73 C2 AC 48 96 10 5A 91  ..@.T.)!s..H..Z.
-0020  5D E0 51 AC 61 F6 2E 91 E7 25 39 A4 A1 2A 66 74  ].Q.a....%9..*ft
-0030  40 1A 77 1C 47 27 4C 19 76 AA 14 A7 49 F8 24 CB  @.w.G'L.v...I.$.
-0040  93 F5 D6 4C B5 FF 92 21 48 FE C5 C1 65 CD 08 AB  ...L...!H...e...
-<snipped>
-0000  F1 D0 04 04 D1 02 00 03 C7 6B FB 9B D9 77 C3 0F  .........k...w..
-0010  E4 E7 54 EB FA 0B 31 C8 3C 29 20 8A D1 29 01 08  ..T...1.<) ..)..
-0020  FB 50 0E 04 95 F0 2E F0 8B 81 1E 26 81 5D EF 36  .P.........&.].6
-0030  D2 91 5E 0B B9 95 BF 9A AD 71 B5 52 F4 C8 B1 23  ..^......q.R...#
-0040  47 37 E6 49 F6 74 59 AA F0 7A 35 6B 0F DF B6 B8  G7.I.tY..z5k....
-<snipped>
-```
-
-Video frames acknowledgement
-Includes frame count (00 11) at bytes 07/08, and individual message numbers in byte pairs from 09/10 onwards
-```
-0000  F1 D1 00 26 D1 02 00 11 00 01 00 02 00 03 00 04  ...&............
-0010  00 05 00 06 00 07 00 08 00 09 00 0A 00 0B 00 0C  ................
-0020  00 0D 00 0E 00 0F 00 10 00 11                    ..........
-```
-Includes frame count (00 02) at bytes 07/08, and individual message numbers in byte pairs from 09/10 onwards
-```
-0000  F1 D1 00 08 D1 02 00 02 00 12 00 13 00 00 00 00  ................
-0010  00 00                                            ..
-```
-
-Audio frames (Client to camera)
-============
-
-Header ```f1 d0 01 54 d1 01 xx xx f2 0f 86 19 40 01 00 00 00 00 00 00 00 00 00 00``` followed by a (fixed? 340 byte payload - possibly simple 8-bit WAV?)
-
-e.g.
-
-```
-00000000:  f1 d0 01 54 d1 01 00 6f  f2 0f 86 19 40 01 00 00  |...T...o....@...|
-00000010:  00 00 00 00 00 00 00 00  a4 82 34 27 25 03 b4 a4  |..........4'%...|
-00000020:  a5 86 37 27 3a 1a b1 a7  bb 90 3d 26 3b 65 be a1  |..7':.....=&;e..|
-00000030:  b9 7a 25 20 3f 9e a7 a3  b2 0c 21 20 37 b7 a0 a1  |.z% ?.....! 7...|
-00000040:  82 3d 23 27 16 b8 a3 ba  73 25 20 3f 9d a4 a1 b2  |.=#'....s% ?....|
-00000050:  04 24 26 31 87 a5 a7 b7  04 3b 25 37 9b b9 a5 b7  |.$&1.....;%7....|
-00000060:  1f 3e 3a 37 9c bf ba b4  1f 3e 3a 34 98 b9 ba b5  |.>:7.....>:4....|
-00000070:  07 38 3a 08 83 bb bb 8d  09 3a 38 05 b7 a5 be e9  |.8:......:8.....|
-00000080:  33 24 3d f5 bf a4 b3 17  38 27 30 9e bb a7 b1 1a  |3$=.....8'0.....|
-00000090:  3a 27 36 85 bb a4 b6 1a  3a 27 31 9b ba a7 b0 1b  |:'6.....:'1.....|
-000000a0:  25 26 33 9a a4 a1 b2 04  24 20 33 81 a7 a0 b0 0c  |%&3.....$ 3.....|
-000000b0:  26 20 37 b5 a1 a1 89 30  20 27 04 bf a3 a4 e3 3b  |& 7....0 '.....;|
-000000c0:  23 3b ec a4 a3 bf 04 27  20 30 8f a6 a6 b5 35 26  |#;.....' 0....5&|
-000000d0:  27 02 b7 a7 ba 9b 36 24  3e 17 b1 ba bd e3 36 38  |'.....6$>.....68|
-000000e0:  30 61 b4 bf b1 e9 09 32  31 12 83 b3 b0 84 07 33  |0a.....21......3|
-000000f0:  32 03 84 bd bf 8c 01 3e  38 02 8e a5 bb 84 36 27  |2......>8.....6'|
-00000100:  3b 6b bf a1 b9 67 25 20  3d 85 a7 a1 b1 09 26 21  |;k...g% =.....&!|
-00000110:  35 b4 a1 a6 8d 31 21 24  01 b0 a6 a5 84 31 27 3a  |5....1!$.....1':|
-00000120:  04 b4 a5 b8 86 08 3b 39  00 8d be be 82 01 3f 3e  |......;9......?>|
-00000130:  0d 86 bf be 8d 03 39 39  00 8e bb b9 85 34 25 3e  |......99.....4%>|
-00000140:  16 b1 a5 bd cd 33 3a 30  e6 b2 b8 b4 14 32 3f 08  |.....3:0.....2?.|
-00000150:  9c b3 bc 8d 05 32 3d 00                           |.....2=.|
-```
-
